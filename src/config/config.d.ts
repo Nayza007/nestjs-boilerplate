@@ -1,4 +1,4 @@
-import { type defaultDbConfig, type envConfig } from 'src/config/configuration-env'
+import { type defaultDbConfig, type envConfig } from './configuration-env'
 
 declare global {
   type AppConfig = typeof envConfig & typeof defaultDbConfig

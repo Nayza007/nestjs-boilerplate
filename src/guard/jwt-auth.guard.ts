@@ -2,8 +2,8 @@ import { Injectable, type CanActivate, type ExecutionContext } from '@nestjs/com
 import { JwtService } from '@nestjs/jwt'
 import { type Request } from 'express'
 
-import { ConfigService } from 'src/config/config.service'
-import { exception } from 'src/exceptions'
+import { ConfigService } from '../config/config.service'
+import { exception } from '../exceptions'
 
 interface JwtPayload {
   adminUserId: number

@@ -1,4 +1,4 @@
-import { type DbConfig } from 'src/types'
+import { type DbConfig } from '../types'
 
 export const envConfig = {
   PORT: String(process.env.PORT || '5000'),
