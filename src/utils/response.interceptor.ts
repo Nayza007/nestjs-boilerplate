@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core'
 
 import { type Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
-import { PREVENT_INTERCEPTOR } from 'src/decorator/prevent-interceptor.decorator'
+import { PREVENT_INTERCEPTOR } from '../decorator/prevent-interceptor.decorator'
 
 export interface Response<T> {
   // success: boolean

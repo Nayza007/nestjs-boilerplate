@@ -2,7 +2,7 @@ import { Injectable, type OnModuleInit } from '@nestjs/common'
 import { ConfigService as NestConfigService } from '@nestjs/config'
 import { Cron, CronExpression } from '@nestjs/schedule'
 
-import { PrismaService } from 'src/share/prisma.service'
+import { PrismaService } from '../share/prisma.service'
 
 import { defaultDbConfig, envConfig } from './configuration-env'
 

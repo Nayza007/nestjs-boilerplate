@@ -1,9 +1,9 @@
 import { type ArgumentsHost, type ExceptionFilter, Catch, HttpException, HttpStatus, Logger } from '@nestjs/common'
-import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 import { type Request, type Response } from 'express'
-import { ERROR_CODE } from 'src/exceptions/code.exception'
-import { ERROR_MESSAGE } from 'src/exceptions/message.exception'
+import { ERROR_CODE } from '../exceptions/code.exception'
+import { ERROR_MESSAGE } from '../exceptions/message.exception'
+import { Prisma } from '../../generated/prisma/client'
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -31,7 +31,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       })
     }
 
-    if (exception.message.includes('is not valid JSON')) {
+    if (exception.message?.includes('is not valid JSON')) {
       return response.status(400).json({
         isError: true,
         errorMessage: ERROR_MESSAGE.INVALID_JSON_ERROR_MESSAGE,
@@ -39,7 +39,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       })
     }
 
-    if (exception.message.includes(`Expected double-quoted`)) {
+    if (exception.message?.includes(`Expected double-quoted`)) {
       return response.status(400).json({
         isError: true,
         errorMessage: ERROR_MESSAGE.INVALID_JSON_ERROR_MESSAGE,
@@ -47,7 +47,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       })
     }
 
-    if (exception.message.includes(`Expected ',' or '}'`)) {
+    if (exception.message?.includes(`Expected ',' or '}'`)) {
       return response.status(400).json({
         isError: true,
         errorMessage: ERROR_MESSAGE.INVALID_JSON_ERROR_MESSAGE,
@@ -55,9 +55,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
       })
     }
 
-    if (exception instanceof PrismaClientKnownRequestError) {
+    if (exception instanceof Prisma.PrismaClientKnownRequestError) {
       status = HttpStatus.BAD_REQUEST
-      const error: PrismaClientKnownRequestError = exception
+      const error: Prisma.PrismaClientKnownRequestError = exception
 
       if (error.code === 'P2003') {
         const failedField = error.meta?.field_name

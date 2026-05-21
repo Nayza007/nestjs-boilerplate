@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import axios, { AxiosRequestConfig } from 'axios'
 
-import { ConfigService } from 'src/config/config.service'
+import { ConfigService } from '../config/config.service'
 
 @Injectable()
 export class AxiosInstance {
